@@ -1,0 +1,4042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Government Day Junior Secondary School Sara</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    color:#1e293b;
+}
+
+button{
+    cursor:pointer;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:11px;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    background:white;
+}
+
+textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+/* LOGIN */
+
+.login{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#075e35,#0a8f50);
+    padding:20px;
+}
+
+.login-box{
+    background:white;
+    width:100%;
+    max-width:420px;
+    padding:35px;
+    border-radius:16px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.login-logo{
+    width:80px;
+    height:80px;
+    margin:auto;
+    border-radius:50%;
+    background:#e5b93f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color:#075e35;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.login-logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.login-box h1{
+    text-align:center;
+    color:#075e35;
+    font-size:20px;
+    margin:15px 0 5px;
+}
+
+.login-box p{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:25px;
+}
+
+.login-box input{
+    margin-bottom:15px;
+}
+
+.login-btn{
+    width:100%;
+    padding:13px;
+    background:#075e35;
+    border:0;
+    border-radius:7px;
+    color:white;
+    font-weight:bold;
+}
+
+.error{
+    background:#fee2e2;
+    color:#991b1b;
+    padding:10px;
+    border-radius:7px;
+    display:none;
+    margin-bottom:15px;
+}
+
+/* APP */
+
+.app{
+    display:none;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:250px;
+    height:100vh;
+    background:linear-gradient(180deg,#075e35,#043c23);
+    color:white;
+    z-index:1000;
+}
+
+.logo{
+    text-align:center;
+    padding:20px 10px;
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.logo-image{
+    width:65px;
+    height:65px;
+    margin:auto;
+    background:#e5b93f;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#075e35;
+    font-weight:bold;
+    overflow:hidden;
+}
+
+.logo-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.logo h2{
+    font-size:14px;
+    margin-top:10px;
+}
+
+.logo p{
+    font-size:10px;
+    opacity:.8;
+}
+
+.nav{
+    padding:15px 10px;
+}
+
+.nav button{
+    width:100%;
+    background:transparent;
+    color:white;
+    border:0;
+    padding:14px;
+    text-align:left;
+    border-radius:7px;
+    margin-bottom:4px;
+}
+
+.nav button:hover,
+.nav button.active{
+    background:rgba(255,255,255,.17);
+}
+
+.main{
+    margin-left:250px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:70px;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 25px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.menu{
+    display:none;
+    background:#075e35;
+    color:white;
+    border:0;
+    padding:9px 12px;
+    border-radius:6px;
+}
+
+.user{
+    color:#075e35;
+    font-weight:bold;
+}
+
+.logout{
+    background:#c62828;
+    color:white;
+    border:0;
+    padding:8px 12px;
+    border-radius:6px;
+    margin-left:10px;
+}
+
+.content{
+    padding:25px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.title{
+    margin-bottom:20px;
+}
+
+.title h1{
+    color:#075e35;
+}
+
+.title p{
+    color:#64748b;
+    margin-top:5px;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.card{
+    background:white;
+    padding:22px;
+    border-radius:12px;
+    box-shadow:0 3px 12px rgba(0,0,0,.07);
+    margin-bottom:20px;
+}
+
+.stat strong{
+    display:block;
+    font-size:28px;
+    color:#075e35;
+    margin-top:8px;
+}
+
+.card-title{
+    color:#075e35;
+    border-bottom:2px solid #e5b93f;
+    padding-bottom:9px;
+    margin-bottom:20px;
+}
+
+/* FORM */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+/* BUTTONS */
+
+.btn{
+    border:0;
+    padding:10px 15px;
+    border-radius:7px;
+    font-weight:bold;
+    margin:3px;
+}
+
+.primary{
+    background:#075e35;
+    color:white;
+}
+
+.success{
+    background:#168a50;
+    color:white;
+}
+
+.warning{
+    background:#e5b93f;
+    color:#111;
+}
+
+.info{
+    background:#1976d2;
+    color:white;
+}
+
+.danger{
+    background:#c62828;
+    color:white;
+}
+
+.secondary{
+    background:#64748b;
+    color:white;
+}
+
+.actions{
+    text-align:center;
+    margin-top:20px;
+}
+
+/* SUBJECT TABLE */
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+.subject-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.subject-table th{
+    background:#075e35;
+    color:white;
+    padding:10px;
+}
+
+.subject-table td{
+    border:1px solid #ddd;
+    padding:7px;
+}
+
+.subject-table input,
+.subject-table select{
+    min-width:90px;
+}
+
+/* SEARCH */
+
+.search-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr auto;
+    gap:10px;
+}
+
+.result{
+    background:white;
+    padding:17px;
+    margin-top:10px;
+    border-left:5px solid #075e35;
+    border-radius:8px;
+}
+
+.result-info{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin:10px 0;
+    font-size:13px;
+}
+
+/* REPORT */
+
+.report{
+    background:white;
+    max-width:850px;
+    margin:auto;
+    padding:30px;
+    border:1px solid #ccc;
+}
+
+.school-header{
+    text-align:center;
+    border-bottom:3px double #075e35;
+    padding-bottom:15px;
+    margin-bottom:18px;
+}
+
+.report-logo{
+    width:85px;
+    height:85px;
+    margin:auto auto 8px;
+}
+
+.report-logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.school-header h1{
+    color:#075e35;
+    font-size:23px;
+}
+
+.school-header h3{
+    margin-top:7px;
+}
+
+.school-header p{
+    margin-top:5px;
+}
+
+.report-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 30px;
+    margin-bottom:20px;
+}
+
+.report-info div{
+    padding:7px;
+    border-bottom:1px solid #ddd;
+}
+
+.report-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.report-table th,
+.report-table td{
+    border:1px solid #222;
+    padding:8px;
+    text-align:center;
+    font-size:11px;
+}
+
+.report-table th{
+    background:#075e35;
+    color:white;
+}
+
+/* VERTICAL SUMMARY */
+
+.summary{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:2px;
+}
+
+.summary-box{
+    border:1px solid #222;
+    min-height:75px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:5px;
+}
+
+.summary-box small{
+    font-size:7px;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+.summary-box span{
+    font-size:9px;
+    font-weight:bold;
+    word-break:break-word;
+}
+
+/* DELETE */
+
+.delete-box{
+    border:2px solid #fecaca;
+    background:#fff7f7;
+    padding:20px;
+    border-radius:10px;
+}
+
+.warning-box{
+    background:#fee2e2;
+    color:#991b1b;
+    padding:14px;
+    border-radius:7px;
+    margin-bottom:20px;
+}
+
+.delete-item{
+    background:white;
+    border:1px solid #e2e8f0;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+/* MESSAGE */
+
+.message{
+    padding:10px;
+    border-radius:7px;
+    margin-top:12px;
+    display:none;
+}
+
+.message.success{
+    display:block;
+    background:#dcfce7;
+    color:#166534;
+}
+
+.message.error{
+    display:block;
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .sidebar{
+        left:-250px;
+        transition:.3s;
+    }
+
+    .sidebar.open{
+        left:0;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .user{
+        display:none;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .search-grid{
+        grid-template-columns:1fr;
+    }
+
+    .result-info{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .delete-item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+}
+
+/* PRINT */
+
+@media print{
+
+    @page{
+        size:A4 portrait;
+        margin:8mm;
+    }
+
+    body{
+        background:white;
+    }
+
+    .sidebar,
+    .topbar,
+    .no-print,
+    .title,
+    .actions{
+        display:none!important;
+    }
+
+    .main{
+        margin:0;
+    }
+
+    .content{
+        padding:0;
+    }
+
+    .page{
+        display:none!important;
+    }
+
+    #printPage{
+        display:block!important;
+    }
+
+    .report{
+        width:100%;
+        max-width:none;
+        border:0;
+        padding:0;
+        margin:0;
+    }
+
+    .summary{
+        display:grid!important;
+        grid-template-columns:repeat(6,1fr)!important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- ================= LOGIN ================= -->
+
+<div id="loginScreen" class="login">
+
+    <div class="login-box">
+
+        <div class="login-logo" id="loginLogo">
+            GS
+        </div>
+
+        <h1>
+            Government Day Junior Secondary School Sara
+        </h1>
+
+        <p>
+            Admin Login
+        </p>
+
+        <div id="loginError" class="error"></div>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Admin Email">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password">
+
+        <button
+            class="login-btn"
+            onclick="login()">
+
+            🔐 Login
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= APPLICATION ================= -->
+
+<div id="app" class="app">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-image" id="sideLogo">
+            GS
+        </div>
+
+        <h2>
+            G.D.J.S.S SARA
+        </h2>
+
+        <p>
+            STUDENT REPORT SYSTEM
+        </p>
+
+    </div>
+
+
+    <nav class="nav">
+
+        <button
+            class="active"
+            onclick="showPage('dashboard',this)">
+
+            🏠 Dashboard
+
+        </button>
+
+
+        <button
+            onclick="showPage('newReport',this)">
+
+            📝 New Report
+
+        </button>
+
+
+        <button
+            onclick="showPage('search',this)">
+
+            🔎 Search Reports
+
+        </button>
+
+
+        <button
+            onclick="showPage('ranking',this)">
+
+            🏆 Class Ranking
+
+        </button>
+
+
+        <button
+            onclick="showPage('printPage',this)">
+
+            🖨️ Print Report
+
+        </button>
+
+
+        <button
+            onclick="showPage('settings',this)">
+
+            ⚙️ Settings
+
+        </button>
+
+    </nav>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+    <button
+        class="menu"
+        onclick="toggleSidebar()">
+
+        ☰
+
+    </button>
+
+
+    <strong>
+        Student Report Management
+    </strong>
+
+
+    <div class="user">
+
+        <span id="userEmail"></span>
+
+        <button
+            class="logout"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="content">
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard" class="page active">
+
+    <div class="title">
+
+        <h1>
+            Dashboard
+        </h1>
+
+        <p>
+            Government Day Junior Secondary School Sara
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card stat">
+
+            <h3>
+                Total Reports
+            </h3>
+
+            <strong id="totalReports">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="card stat">
+
+            <h3>
+                Ranking
+            </h3>
+
+            <strong>
+                AUTO
+            </strong>
+
+        </div>
+
+
+        <div class="card stat">
+
+            <h3>
+                System Status
+            </h3>
+
+            <strong>
+                ACTIVE
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2 class="card-title">
+            Ranking System
+        </h2>
+
+        <p>
+            Student positions are automatically calculated
+            according to total score.
+        </p>
+
+        <br>
+
+        <p>
+            Ranking is separated by:
+            <strong>
+                Class + Term + Session
+            </strong>
+        </p>
+
+        <br>
+
+        <p>
+            Search Reports and Class Ranking use the
+            <strong>same ranking calculation</strong>.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NEW REPORT ================= -->
+
+<section id="newReport" class="page">
+
+    <div class="title">
+
+        <h1>
+            New Student Report
+        </h1>
+
+        <p>
+            Enter student academic performance
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2 class="card-title">
+            Student Information
+        </h2>
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>
+                    Student Name
+                </label>
+
+                <input
+                    id="studentName"
+                    placeholder="Full name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Class
+                </label>
+
+                <select id="studentClass">
+
+                    <option>JSS 1</option>
+                    <option>JSS 2</option>
+                    <option>JSS 3</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Term
+                </label>
+
+                <select id="term">
+
+                    <option>First Term</option>
+                    <option>Second Term</option>
+                    <option>Third Term</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Session
+                </label>
+
+                <input
+                    id="session"
+                    value="2025/2026">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Teacher Name
+                </label>
+
+                <input id="teacherName">
+
+            </div>
+
+        </div>
+
+
+        <h2
+            class="card-title"
+            style="margin-top:30px">
+
+            Subjects
+
+        </h2>
+
+
+        <div class="table-wrap">
+
+            <table class="subject-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>S/N</th>
+                        <th>Subject</th>
+                        <th>CA</th>
+                        <th>Exam</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                        <th>Remark</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="subjectBody"></tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="actions">
+
+            <button
+                class="btn success"
+                onclick="addSubject()">
+
+                + Add Subject
+
+            </button>
+
+        </div>
+
+
+        <h2
+            class="card-title"
+            style="margin-top:30px">
+
+            Principal Information
+
+        </h2>
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>
+                    Principal Comment
+                </label>
+
+                <textarea
+                    id="principalComment"></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Principal Name
+                </label>
+
+                <input id="principalName">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Principal Sign
+                </label>
+
+                <input id="principalSign">
+
+            </div>
+
+        </div>
+
+
+        <div class="actions">
+
+            <button
+                class="btn primary"
+                onclick="saveReport()">
+
+                🔥 Save Report
+
+            </button>
+
+
+            <button
+                class="btn warning"
+                onclick="previewReport()">
+
+                Preview
+
+            </button>
+
+
+            <button
+                class="btn secondary"
+                onclick="clearForm()">
+
+                Clear
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="saveMessage"
+            class="message">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SEARCH ================= -->
+
+<section id="search" class="page">
+
+    <div class="title">
+
+        <h1>
+            Search Reports
+        </h1>
+
+        <p>
+            Search and print student reports
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="search-grid">
+
+
+            <input
+                id="searchName"
+                placeholder="Student name">
+
+
+            <select id="searchClass">
+
+                <option value="">
+                    Select Class
+                </option>
+
+                <option>
+                    JSS 1
+                </option>
+
+                <option>
+                    JSS 2
+                </option>
+
+                <option>
+                    JSS 3
+                </option>
+
+            </select>
+
+
+            <select id="searchTerm">
+
+                <option value="">
+                    Select Term
+                </option>
+
+                <option>
+                    First Term
+                </option>
+
+                <option>
+                    Second Term
+                </option>
+
+                <option>
+                    Third Term
+                </option>
+
+            </select>
+
+
+            <input
+                id="searchSession"
+                placeholder="Session">
+
+
+            <button
+                class="btn primary"
+                onclick="searchReports()">
+
+                Search
+
+            </button>
+
+        </div>
+
+
+        <div id="searchResults"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CLASS RANKING ================= -->
+
+<section id="ranking" class="page">
+
+    <div class="title">
+
+        <h1>
+            Class Ranking
+        </h1>
+
+        <p>
+            Automatic ranking by total score
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>
+                    Class
+                </label>
+
+                <select id="rankClass">
+
+                    <option>
+                        JSS 1
+                    </option>
+
+                    <option>
+                        JSS 2
+                    </option>
+
+                    <option>
+                        JSS 3
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Term
+                </label>
+
+                <select id="rankTerm">
+
+                    <option>
+                        First Term
+                    </option>
+
+                    <option>
+                        Second Term
+                    </option>
+
+                    <option>
+                        Third Term
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Session
+                </label>
+
+                <input
+                    id="rankSession"
+                    value="2025/2026">
+
+            </div>
+
+        </div>
+
+
+        <div class="actions">
+
+            <button
+                class="btn primary"
+                onclick="loadRanking()">
+
+                🏆 Calculate Ranking
+
+            </button>
+
+        </div>
+
+
+        <div id="rankingResult"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PRINT REPORT ================= -->
+
+<section id="printPage" class="page">
+
+    <div class="title no-print">
+
+        <h1>
+            Report Preview
+        </h1>
+
+    </div>
+
+
+    <div class="report">
+
+
+        <div class="school-header">
+
+
+            <div
+                class="report-logo"
+                id="reportLogo">
+            </div>
+
+
+            <h1>
+                GOVERNMENT DAY JUNIOR SECONDARY SCHOOL SARA
+            </h1>
+
+
+            <h3>
+                STUDENT ACADEMIC REPORT SHEET
+            </h3>
+
+
+            <p>
+                Academic Performance Report
+            </p>
+
+        </div>
+
+
+        <div class="report-info">
+
+
+            <div>
+                <strong>
+                    Student:
+                </strong>
+
+                <span id="rStudent"></span>
+            </div>
+
+
+            <div>
+                <strong>
+                    Class:
+                </strong>
+
+                <span id="rClass"></span>
+            </div>
+
+
+            <div>
+                <strong>
+                    Term:
+                </strong>
+
+                <span id="rTerm"></span>
+            </div>
+
+
+            <div>
+                <strong>
+                    Session:
+                </strong>
+
+                <span id="rSession"></span>
+            </div>
+
+
+            <div>
+                <strong>
+                    Position:
+                </strong>
+
+                <span id="rPosition"></span>
+            </div>
+
+
+            <div>
+                <strong>
+                    Teacher:
+                </strong>
+
+                <span id="rTeacher"></span>
+            </div>
+
+        </div>
+
+
+        <table class="report-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>S/N</th>
+                    <th>Subject</th>
+                    <th>CA</th>
+                    <th>Exam</th>
+                    <th>Total</th>
+                    <th>Grade</th>
+                    <th>Remark</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="reportSubjects"></tbody>
+
+        </table>
+
+
+        <!-- VERTICAL SUMMARY -->
+
+        <div class="summary">
+
+
+            <div class="summary-box">
+
+                <small>
+                    TOTAL SCORE
+                </small>
+
+                <span id="grandTotal">
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <small>
+                    AVERAGE
+                </small>
+
+                <span id="average">
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <small>
+                    POSITION
+                </small>
+
+                <span id="rPosition2"></span>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <small>
+                    PRINCIPAL COMMENT
+                </small>
+
+                <span id="rPrincipalComment"></span>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <small>
+                    PRINCIPAL NAME
+                </small>
+
+                <span id="rPrincipal"></span>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <small>
+                    PRINCIPAL SIGN
+                </small>
+
+                <span id="rSign"></span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+
+            Government Day Junior Secondary School Sara
+
+        </div>
+
+    </div>
+
+
+    <div class="actions no-print">
+
+        <button
+            class="btn primary"
+            onclick="window.print()">
+
+            🖨️ PRINT REPORT
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SETTINGS ================= -->
+
+<section id="settings" class="page">
+
+    <div class="title">
+
+        <h1>
+            Settings
+        </h1>
+
+        <p>
+            System settings and administration
+        </p>
+
+    </div>
+
+
+    <!-- LOGO -->
+
+    <div class="card">
+
+        <h2 class="card-title">
+            🖼️ School Logo
+        </h2>
+
+
+        <div class="form-grid">
+
+
+            <div>
+
+                <input
+                    type="file"
+                    id="logoFile"
+                    accept="image/*">
+
+                <br><br>
+
+
+                <button
+                    class="btn primary"
+                    onclick="uploadLogo()">
+
+                    Upload / Change Logo
+
+                </button>
+
+
+                <button
+                    class="btn danger"
+                    onclick="removeLogo()">
+
+                    Remove Logo
+
+                </button>
+
+
+                <div
+                    id="logoMessage"
+                    class="message">
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div
+                    id="logoPreview"
+                    style="
+                    width:150px;
+                    height:150px;
+                    border:2px dashed #cbd5e1;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    overflow:hidden;
+                    ">
+
+                    No Logo
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PERMANENT DELETE -->
+
+    <div class="card">
+
+        <h2
+            class="card-title"
+            style="color:#c62828">
+
+            🗑️ Permanent Delete Reports
+
+        </h2>
+
+
+        <div class="delete-box">
+
+
+            <div class="warning-box">
+
+                <strong>
+                    ⚠️ WARNING
+                </strong>
+
+                <br><br>
+
+                Reports deleted here will be
+
+                <strong>
+                    permanently removed from Firebase.
+                </strong>
+
+                <br><br>
+
+                This action cannot be undone.
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Class
+                    </label>
+
+                    <select id="deleteClass">
+
+                        <option>
+                            JSS 1
+                        </option>
+
+                        <option>
+                            JSS 2
+                        </option>
+
+                        <option>
+                            JSS 3
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Term
+                    </label>
+
+                    <select id="deleteTerm">
+
+                        <option>
+                            First Term
+                        </option>
+
+                        <option>
+                            Second Term
+                        </option>
+
+                        <option>
+                            Third Term
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Session
+                    </label>
+
+                    <input
+                        id="deleteSession"
+                        placeholder="2025/2026">
+
+                </div>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button
+                    class="btn danger"
+                    onclick="loadDeleteReports()">
+
+                    🔎 Load Reports
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="deleteResults">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2 class="card-title">
+            System Information
+        </h2>
+
+        <p>
+            <strong>
+                School:
+            </strong>
+
+            Government Day Junior Secondary School Sara
+        </p>
+
+        <br>
+
+        <p>
+            <strong>
+                Ranking:
+            </strong>
+
+            Automatic
+        </p>
+
+        <br>
+
+        <p>
+            <strong>
+                Search Ranking:
+            </strong>
+
+            Same as Class Ranking
+        </p>
+
+        <br>
+
+        <p>
+            <strong>
+                Delete:
+            </strong>
+
+            Permanent Firebase Delete
+        </p>
+
+    </div>
+
+</section>
+
+
+</div>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   FIREBASE CONFIGURATION
+===================================================== */
+
+const firebaseConfig = {
+
+    apiKey:
+    "AIzaSyDx8USAvoZ3jgY0Xc0BulH4NqMQUb-7fNY",
+
+    authDomain:
+    "rice-invoicer.firebaseapp.com",
+
+    databaseURL:
+    "https://rice-invoicer-default-rtdb.firebaseio.com",
+
+    projectId:
+    "rice-invoicer",
+
+    storageBucket:
+    "rice-invoicer.firebasestorage.app",
+
+    messagingSenderId:
+    "208533564425",
+
+    appId:
+    "1:208533564425:web:0135ddd087a1b3c5f65cd8"
+
+};
+
+
+firebase.initializeApp(firebaseConfig);
+
+const db =
+    firebase.database();
+
+const auth =
+    firebase.auth();
+
+const storage =
+    firebase.storage();
+
+let subjectCount = 0;
+
+
+/* =====================================================
+   AUTHENTICATION
+===================================================== */
+
+auth.onAuthStateChanged(user => {
+
+    if(user){
+
+        document.getElementById("loginScreen")
+        .style.display = "none";
+
+        document.getElementById("app")
+        .style.display = "block";
+
+        document.getElementById("userEmail")
+        .textContent = user.email;
+
+        loadCount();
+
+        loadLogo();
+
+    }else{
+
+        document.getElementById("loginScreen")
+        .style.display = "flex";
+
+        document.getElementById("app")
+        .style.display = "none";
+
+    }
+
+});
+
+
+function login(){
+
+    const email =
+        document.getElementById("email")
+        .value
+        .trim();
+
+    const password =
+        document.getElementById("password")
+        .value;
+
+    const errorBox =
+        document.getElementById("loginError");
+
+
+    auth.signInWithEmailAndPassword(
+        email,
+        password
+    )
+
+    .then(() => {
+
+        errorBox.style.display = "none";
+
+    })
+
+    .catch(error => {
+
+        errorBox.textContent =
+            error.message;
+
+        errorBox.style.display =
+            "block";
+
+    });
+
+}
+
+
+function logout(){
+
+    auth.signOut();
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function showPage(id,button){
+
+    document.querySelectorAll(".page")
+    .forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+
+    document.getElementById(id)
+    .classList.add("active");
+
+
+    document.querySelectorAll(".nav button")
+    .forEach(btn => {
+
+        btn.classList.remove("active");
+
+    });
+
+
+    if(button){
+
+        button.classList.add("active");
+
+    }
+
+
+    document.getElementById("sidebar")
+    .classList.remove("open");
+
+}
+
+
+function toggleSidebar(){
+
+    document.getElementById("sidebar")
+    .classList.toggle("open");
+
+}
+
+
+/* =====================================================
+   SUBJECTS
+===================================================== */
+
+function addSubject(
+    name = "",
+    ca = "",
+    exam = "",
+    grade = "A",
+    remark = "Excellent"
+){
+
+    subjectCount++;
+
+
+    const tr =
+        document.createElement("tr");
+
+
+    tr.innerHTML = `
+
+        <td>
+            ${subjectCount}
+        </td>
+
+
+        <td>
+
+            <input
+                class="subject"
+                value="${escapeHTML(name)}"
+                placeholder="Subject">
+
+        </td>
+
+
+        <td>
+
+            <input
+                class="ca"
+                type="number"
+                min="0"
+                max="40"
+                value="${ca}"
+                oninput="calculateRow(this)">
+
+        </td>
+
+
+        <td>
+
+            <input
+                class="exam"
+                type="number"
+                min="0"
+                max="60"
+                value="${exam}"
+                oninput="calculateRow(this)">
+
+        </td>
+
+
+        <td class="total">
+            0
+        </td>
+
+
+        <td>
+
+            <select class="grade">
+
+                <option ${grade==="A"?"selected":""}>
+                    A
+                </option>
+
+                <option ${grade==="B"?"selected":""}>
+                    B
+                </option>
+
+                <option ${grade==="C"?"selected":""}>
+                    C
+                </option>
+
+                <option ${grade==="D"?"selected":""}>
+                    D
+                </option>
+
+                <option ${grade==="E"?"selected":""}>
+                    E
+                </option>
+
+                <option ${grade==="F"?"selected":""}>
+                    F
+                </option>
+
+            </select>
+
+        </td>
+
+
+        <td>
+
+            <select class="remark">
+
+                <option ${remark==="Excellent"?"selected":""}>
+                    Excellent
+                </option>
+
+                <option ${remark==="Very Good"?"selected":""}>
+                    Very Good
+                </option>
+
+                <option ${remark==="Good"?"selected":""}>
+                    Good
+                </option>
+
+                <option ${remark==="Pass"?"selected":""}>
+                    Pass
+                </option>
+
+                <option ${remark==="Fail"?"selected":""}>
+                    Fail
+                </option>
+
+            </select>
+
+        </td>
+
+
+        <td>
+
+            <button
+                class="btn danger"
+                onclick="removeSubject(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    `;
+
+
+    document.getElementById("subjectBody")
+    .appendChild(tr);
+
+
+    calculateRow(
+        tr.querySelector(".ca")
+    );
+
+}
+
+
+function calculateRow(input){
+
+    const row =
+        input.closest("tr");
+
+
+    const ca =
+        Number(
+            row.querySelector(".ca").value
+        ) || 0;
+
+
+    const exam =
+        Number(
+            row.querySelector(".exam").value
+        ) || 0;
+
+
+    row.querySelector(".total")
+    .textContent = ca + exam;
+
+}
+
+
+function removeSubject(button){
+
+    button.closest("tr").remove();
+
+    renumber();
+
+}
+
+
+function renumber(){
+
+    document
+    .querySelectorAll("#subjectBody tr")
+    .forEach((row,index) => {
+
+        row.cells[0].textContent =
+            index + 1;
+
+    });
+
+
+    subjectCount =
+        document.querySelectorAll(
+            "#subjectBody tr"
+        ).length;
+
+}
+
+
+/* =====================================================
+   COLLECT REPORT
+===================================================== */
+
+function collectData(){
+
+    const subjects = [];
+
+
+    document
+    .querySelectorAll("#subjectBody tr")
+    .forEach(row => {
+
+
+        const ca =
+            Number(
+                row.querySelector(".ca").value
+            ) || 0;
+
+
+        const exam =
+            Number(
+                row.querySelector(".exam").value
+            ) || 0;
+
+
+        subjects.push({
+
+            name:
+                row.querySelector(".subject")
+                .value
+                .trim(),
+
+            ca: ca,
+
+            exam: exam,
+
+            total: ca + exam,
+
+            grade:
+                row.querySelector(".grade")
+                .value,
+
+            remark:
+                row.querySelector(".remark")
+                .value
+
+        });
+
+    });
+
+
+    const grandTotal =
+        subjects.reduce(
+            (sum,subject) =>
+                sum + subject.total,
+            0
+        );
+
+
+    const average =
+        subjects.length
+        ? grandTotal / subjects.length
+        : 0;
+
+
+    return {
+
+        studentName:
+            document.getElementById(
+                "studentName"
+            ).value.trim(),
+
+        studentClass:
+            document.getElementById(
+                "studentClass"
+            ).value,
+
+        term:
+            document.getElementById(
+                "term"
+            ).value,
+
+        session:
+            document.getElementById(
+                "session"
+            ).value.trim(),
+
+        teacherName:
+            document.getElementById(
+                "teacherName"
+            ).value.trim(),
+
+        principalComment:
+            document.getElementById(
+                "principalComment"
+            ).value.trim(),
+
+        principalName:
+            document.getElementById(
+                "principalName"
+            ).value.trim(),
+
+        principalSign:
+            document.getElementById(
+                "principalSign"
+            ).value.trim(),
+
+        subjects: subjects,
+
+        grandTotal: grandTotal,
+
+        average:
+            Number(
+                average.toFixed(2)
+            ),
+
+        createdAt:
+            new Date().toISOString()
+
+    };
+
+}
+
+
+/* =====================================================
+   SAVE REPORT
+===================================================== */
+
+async function saveReport(){
+
+    const data =
+        collectData();
+
+
+    if(!data.studentName){
+
+        alert(
+            "Please enter student name."
+        );
+
+        return;
+
+    }
+
+
+    if(!data.subjects.length){
+
+        alert(
+            "Please add at least one subject."
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+        const newRef =
+            db.ref("studentReports")
+            .push();
+
+
+        await newRef.set(data);
+
+
+        /*
+         * Recalculate all positions for
+         * this Class + Term + Session.
+         */
+
+        await updateFirebasePositions(
+            data.studentClass,
+            data.term,
+            data.session
+        );
+
+
+        showMessage(
+            "Report saved successfully.",
+            true
+        );
+
+
+        loadCount();
+
+
+    }catch(error){
+
+        showMessage(
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   COMMON RANKING FUNCTION
+   USED BY BOTH SEARCH AND CLASS RANKING
+===================================================== */
+
+async function getClassRanking(
+    studentClass,
+    term,
+    session
+){
+
+    const snap =
+        await db.ref(
+            "studentReports"
+        ).once("value");
+
+
+    const students = [];
+
+
+    snap.forEach(child => {
+
+        const data =
+            child.val();
+
+
+        if(
+
+            data.studentClass === studentClass &&
+
+            data.term === term &&
+
+            String(data.session || "")
+            .trim() ===
+            String(session || "")
+            .trim()
+
+        ){
+
+            students.push({
+
+                id: child.key,
+
+                ...data
+
+            });
+
+        }
+
+    });
+
+
+    /*
+     * HIGHEST TOTAL FIRST
+     */
+
+    students.sort(
+        (a,b) =>
+
+        Number(
+            b.grandTotal || 0
+        )
+
+        -
+
+        Number(
+            a.grandTotal || 0
+        )
+
+    );
+
+
+    /*
+     * POSITION CALCULATION
+     */
+
+    let previousTotal = null;
+
+    let previousPosition = 0;
+
+
+    students.forEach(
+        (student,index) => {
+
+
+            const total =
+                Number(
+                    student.grandTotal || 0
+                );
+
+
+            let position;
+
+
+            if(
+                total === previousTotal
+            ){
+
+                position =
+                    previousPosition;
+
+            }else{
+
+                position =
+                    index + 1;
+
+            }
+
+
+            student.calculatedPosition =
+                formatPosition(position);
+
+
+            previousTotal =
+                total;
+
+
+            previousPosition =
+                position;
+
+        }
+    );
+
+
+    return students;
+
+}
+
+
+/* =====================================================
+   UPDATE POSITION SAVED IN FIREBASE
+===================================================== */
+
+async function updateFirebasePositions(
+    studentClass,
+    term,
+    session
+){
+
+    const students =
+        await getClassRanking(
+            studentClass,
+            term,
+            session
+        );
+
+
+    const updates = {};
+
+
+    students.forEach(student => {
+
+        updates[
+            "studentReports/" +
+            student.id +
+            "/position"
+        ] =
+            student.calculatedPosition;
+
+    });
+
+
+    if(Object.keys(updates).length){
+
+        await db.ref().update(updates);
+
+    }
+
+}
+
+
+/* =====================================================
+   POSITION FORMAT
+===================================================== */
+
+function formatPosition(number){
+
+    if(number === 1)
+        return "1st";
+
+    if(number === 2)
+        return "2nd";
+
+    if(number === 3)
+        return "3rd";
+
+    return number + "th";
+
+}
+
+
+/* =====================================================
+   CLASS RANKING
+===================================================== */
+
+async function loadRanking(){
+
+    const cls =
+        document.getElementById(
+            "rankClass"
+        ).value;
+
+
+    const term =
+        document.getElementById(
+            "rankTerm"
+        ).value;
+
+
+    const session =
+        document.getElementById(
+            "rankSession"
+        ).value.trim();
+
+
+    const students =
+        await getClassRanking(
+            cls,
+            term,
+            session
+        );
+
+
+    /*
+     * Also update Firebase positions.
+     */
+
+    await updateFirebasePositions(
+        cls,
+        term,
+        session
+    );
+
+
+    let html = `
+
+        <table class="subject-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Position
+                    </th>
+
+                    <th>
+                        Student
+                    </th>
+
+                    <th>
+                        Total
+                    </th>
+
+                    <th>
+                        Average
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+    `;
+
+
+    students.forEach(student => {
+
+        html += `
+
+            <tr>
+
+                <td>
+
+                    <strong
+                        style="color:#075e35">
+
+                        ${
+                            escapeHTML(
+                                student.calculatedPosition
+                            )
+                        }
+
+                    </strong>
+
+                </td>
+
+
+                <td>
+
+                    ${
+                        escapeHTML(
+                            student.studentName
+                        )
+                    }
+
+                </td>
+
+
+                <td>
+
+                    ${
+                        student.grandTotal || 0
+                    }
+
+                </td>
+
+
+                <td>
+
+                    ${
+                        student.average || 0
+                    }
+
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+
+    html += `
+
+            </tbody>
+
+        </table>
+
+    `;
+
+
+    document.getElementById(
+        "rankingResult"
+    ).innerHTML =
+
+        students.length
+        ? html
+        : "<p>No students found.</p>";
+
+}
+
+
+/* =====================================================
+   SEARCH REPORT
+   USES EXACT SAME RANKING FUNCTION
+===================================================== */
+
+async function searchReports(){
+
+    const name =
+        document.getElementById(
+            "searchName"
+        ).value
+        .toLowerCase()
+        .trim();
+
+
+    const cls =
+        document.getElementById(
+            "searchClass"
+        ).value;
+
+
+    const term =
+        document.getElementById(
+            "searchTerm"
+        ).value;
+
+
+    const session =
+        document.getElementById(
+            "searchSession"
+        ).value.trim();
+
+
+    const box =
+        document.getElementById(
+            "searchResults"
+        );
+
+
+    if(!cls || !term || !session){
+
+        box.innerHTML = `
+
+            <div class="message error"
+                 style="display:block">
+
+                Please select Class, Term and
+                enter Session before searching.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        "Searching...";
+
+
+    try{
+
+
+        /*
+         * THIS IS THE IMPORTANT PART:
+         *
+         * Search uses the EXACT SAME
+         * getClassRanking() function
+         * used by Class Ranking.
+         */
+
+        const students =
+            await getClassRanking(
+                cls,
+                term,
+                session
+            );
+
+
+        /*
+         * Save the calculated positions
+         * to Firebase too.
+         */
+
+        await updateFirebasePositions(
+            cls,
+            term,
+            session
+        );
+
+
+        /*
+         * Search only filters the already
+         * correctly ranked students.
+         */
+
+        const results =
+            students.filter(student => {
+
+                if(!name){
+
+                    return true;
+
+                }
+
+
+                return String(
+                    student.studentName || ""
+                )
+                .toLowerCase()
+                .includes(name);
+
+            });
+
+
+        box.innerHTML = "";
+
+
+        results.forEach(student => {
+
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "result";
+
+
+            div.innerHTML = `
+
+                <h3>
+
+                    ${
+                        escapeHTML(
+                            student.studentName
+                        )
+                    }
+
+                </h3>
+
+
+                <div class="result-info">
+
+
+                    <div>
+
+                        <strong>
+                            Class
+                        </strong>
+
+                        <br>
+
+                        ${
+                            escapeHTML(
+                                student.studentClass
+                            )
+                        }
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Term
+                        </strong>
+
+                        <br>
+
+                        ${
+                            escapeHTML(
+                                student.term
+                            )
+                        }
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Session
+                        </strong>
+
+                        <br>
+
+                        ${
+                            escapeHTML(
+                                student.session
+                            )
+                        }
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Position
+                        </strong>
+
+                        <br>
+
+                        <strong
+                            style="
+                            color:#075e35;
+                            font-size:18px;
+                            ">
+
+                            ${
+                                escapeHTML(
+                                    student.calculatedPosition
+                                )
+                            }
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <p>
+
+                    <strong>
+                        Total:
+                    </strong>
+
+                    ${
+                        student.grandTotal || 0
+                    }
+
+
+                    &nbsp;&nbsp;&nbsp;
+
+
+                    <strong>
+                        Average:
+                    </strong>
+
+                    ${
+                        student.average || 0
+                    }
+
+                </p>
+
+
+                <br>
+
+
+                <button
+                    class="btn info"
+                    onclick='viewReport(${JSON.stringify(student)})'>
+
+                    🖨️ View / Print
+
+                </button>
+
+            `;
+
+
+            box.appendChild(div);
+
+        });
+
+
+        if(!results.length){
+
+            box.innerHTML =
+                "<p>No matching student report found.</p>";
+
+        }
+
+
+    }catch(error){
+
+        box.innerHTML = `
+
+            <div class="message error"
+                 style="display:block">
+
+                ${escapeHTML(
+                    error.message
+                )}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   VIEW / PRINT
+===================================================== */
+
+function viewReport(data){
+
+    /*
+     * Always use the newly calculated
+     * position.
+     */
+
+    data.position =
+        data.calculatedPosition ||
+        data.position ||
+        "Pending";
+
+
+    generateReport(data);
+
+
+    showPage("printPage");
+
+}
+
+
+function previewReport(){
+
+    const data =
+        collectData();
+
+
+    if(!data.studentName){
+
+        alert(
+            "Enter student name first."
+        );
+
+        return;
+
+    }
+
+
+    /*
+     * For a new unsaved report, calculate
+     * position from Firebase reports.
+     */
+
+    getClassRanking(
+        data.studentClass,
+        data.term,
+        data.session
+    )
+    .then(students => {
+
+        /*
+         * Include current unsaved student
+         * for preview ranking.
+         */
+
+        const currentTotal =
+            Number(
+                data.grandTotal || 0
+            );
+
+
+        let position = 1;
+
+
+        students.forEach(student => {
+
+            if(
+                Number(
+                    student.grandTotal || 0
+                ) > currentTotal
+            ){
+
+                position++;
+
+            }
+
+        });
+
+
+        data.position =
+            formatPosition(position);
+
+
+        generateReport(data);
+
+
+        showPage("printPage");
+
+    });
+
+}
+
+
+/* =====================================================
+   GENERATE PRINT REPORT
+===================================================== */
+
+function generateReport(data){
+
+    document.getElementById(
+        "rStudent"
+    ).textContent =
+        data.studentName || "";
+
+
+    document.getElementById(
+        "rClass"
+    ).textContent =
+        data.studentClass || "";
+
+
+    document.getElementById(
+        "rTerm"
+    ).textContent =
+        data.term || "";
+
+
+    document.getElementById(
+        "rSession"
+    ).textContent =
+        data.session || "";
+
+
+    document.getElementById(
+        "rPosition"
+    ).textContent =
+        data.position || "Pending";
+
+
+    document.getElementById(
+        "rPosition2"
+    ).textContent =
+        data.position || "Pending";
+
+
+    document.getElementById(
+        "rTeacher"
+    ).textContent =
+        data.teacherName || "";
+
+
+    document.getElementById(
+        "rPrincipalComment"
+    ).textContent =
+        data.principalComment || "";
+
+
+    document.getElementById(
+        "rPrincipal"
+    ).textContent =
+        data.principalName || "";
+
+
+    document.getElementById(
+        "rSign"
+    ).textContent =
+        data.principalSign || "";
+
+
+    document.getElementById(
+        "grandTotal"
+    ).textContent =
+        data.grandTotal || 0;
+
+
+    document.getElementById(
+        "average"
+    ).textContent =
+        data.average || 0;
+
+
+    const body =
+        document.getElementById(
+            "reportSubjects"
+        );
+
+
+    body.innerHTML = "";
+
+
+    (data.subjects || [])
+    .forEach((subject,index) => {
+
+
+        const tr =
+            document.createElement(
+                "tr"
+            );
+
+
+        tr.innerHTML = `
+
+            <td>
+                ${index + 1}
+            </td>
+
+            <td>
+                ${escapeHTML(
+                    subject.name
+                )}
+            </td>
+
+            <td>
+                ${subject.ca}
+            </td>
+
+            <td>
+                ${subject.exam}
+            </td>
+
+            <td>
+                ${subject.total}
+            </td>
+
+            <td>
+                ${escapeHTML(
+                    subject.grade
+                )}
+            </td>
+
+            <td>
+                ${escapeHTML(
+                    subject.remark
+                )}
+            </td>
+
+        `;
+
+
+        body.appendChild(tr);
+
+    });
+
+
+    loadLogo();
+
+}
+
+
+/* =====================================================
+   CLEAR FORM
+===================================================== */
+
+function clearForm(){
+
+    document.getElementById(
+        "studentName"
+    ).value = "";
+
+
+    document.getElementById(
+        "teacherName"
+    ).value = "";
+
+
+    document.getElementById(
+        "principalComment"
+    ).value = "";
+
+
+    document.getElementById(
+        "principalName"
+    ).value = "";
+
+
+    document.getElementById(
+        "principalSign"
+    ).value = "";
+
+
+    document.getElementById(
+        "subjectBody"
+    ).innerHTML = "";
+
+
+    subjectCount = 0;
+
+
+    for(let i=0;i<5;i++){
+
+        addSubject();
+
+    }
+
+}
+
+
+/* =====================================================
+   PERMANENT DELETE
+===================================================== */
+
+async function loadDeleteReports(){
+
+    const cls =
+        document.getElementById(
+            "deleteClass"
+        ).value;
+
+
+    const term =
+        document.getElementById(
+            "deleteTerm"
+        ).value;
+
+
+    const session =
+        document.getElementById(
+            "deleteSession"
+        ).value
+        .trim();
+
+
+    const box =
+        document.getElementById(
+            "deleteResults"
+        );
+
+
+    if(!session){
+
+        box.innerHTML =
+            "<p>Please enter session.</p>";
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        "Loading reports...";
+
+
+    try{
+
+
+        const snap =
+            await db.ref(
+                "studentReports"
+            ).once("value");
+
+
+        box.innerHTML = "";
+
+
+        let count = 0;
+
+
+        snap.forEach(child => {
+
+
+            const data =
+                child.val();
+
+
+            if(
+
+                data.studentClass === cls &&
+
+                data.term === term &&
+
+                String(
+                    data.session || ""
+                ).trim() === session
+
+            ){
+
+                count++;
+
+
+                const div =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                div.className =
+                    "delete-item";
+
+
+                div.innerHTML = `
+
+                    <div>
+
+                        <strong>
+
+                            ${
+                                escapeHTML(
+                                    data.studentName
+                                )
+                            }
+
+                        </strong>
+
+                        <br>
+
+                        Total:
+                        ${
+                            data.grandTotal || 0
+                        }
+
+                        &nbsp; | &nbsp;
+
+                        Position:
+                        ${
+                            escapeHTML(
+                                data.position ||
+                                "Pending"
+                            )
+                        }
+
+                        <br>
+
+                        <small>
+
+                            ${
+                                escapeHTML(
+                                    data.studentClass
+                                )
+                            }
+
+                            -
+
+                            ${
+                                escapeHTML(
+                                    data.term
+                                )
+                            }
+
+                            -
+
+                            ${
+                                escapeHTML(
+                                    data.session
+                                )
+                            }
+
+                        </small>
+
+                    </div>
+
+
+                    <button
+                        class="btn danger"
+                        onclick="permanentlyDeleteReport(
+                            '${child.key}',
+                            '${escapeJS(data.studentName)}',
+                            '${escapeJS(data.studentClass)}',
+                            '${escapeJS(data.term)}',
+                            '${escapeJS(data.session)}'
+                        )">
+
+                        🗑️ Permanently Delete
+
+                    </button>
+
+                `;
+
+
+                box.appendChild(div);
+
+            }
+
+        });
+
+
+        if(count === 0){
+
+            box.innerHTML =
+                "<p>No reports found.</p>";
+
+        }
+
+
+    }catch(error){
+
+        box.innerHTML =
+            "<p>" +
+            escapeHTML(
+                error.message
+            ) +
+            "</p>";
+
+    }
+
+}
+
+
+/* =====================================================
+   ACTUAL PERMANENT FIREBASE DELETE
+===================================================== */
+
+async function permanentlyDeleteReport(
+    id,
+    studentName,
+    studentClass,
+    term,
+    session
+){
+
+    const confirmOne =
+        confirm(
+
+            "⚠️ PERMANENT DELETE\n\n" +
+
+            "Student: " +
+            studentName +
+
+            "\nClass: " +
+            studentClass +
+
+            "\nTerm: " +
+            term +
+
+            "\nSession: " +
+            session +
+
+            "\n\n" +
+
+            "This report will be permanently deleted from Firebase.\n\n" +
+
+            "Continue?"
+
+        );
+
+
+    if(!confirmOne){
+
+        return;
+
+    }
+
+
+    const confirmTwo =
+        prompt(
+            "Type DELETE to permanently delete this report:"
+        );
+
+
+    if(confirmTwo !== "DELETE"){
+
+        alert(
+            "Deletion cancelled."
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+
+        /*
+         * THIS PERMANENTLY REMOVES
+         * THE REPORT FROM FIREBASE.
+         */
+
+        await db.ref(
+            "studentReports/" + id
+        ).remove();
+
+
+        /*
+         * Recalculate remaining
+         * students.
+         */
+
+        await updateFirebasePositions(
+            studentClass,
+            term,
+            session
+        );
+
+
+        alert(
+            "Report permanently deleted from Firebase."
+        );
+
+
+        loadDeleteReports();
+
+        loadCount();
+
+
+    }catch(error){
+
+        alert(
+            "Delete failed: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+async function uploadLogo(){
+
+    const file =
+        document.getElementById(
+            "logoFile"
+        ).files[0];
+
+
+    if(!file){
+
+        alert(
+            "Please select a logo first."
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+
+        const ref =
+            storage.ref(
+                "schoolLogo/logo"
+            );
+
+
+        await ref.put(file);
+
+
+        const url =
+            await ref.getDownloadURL();
+
+
+        await db.ref(
+            "settings/logo"
+        ).set({
+
+            url:url,
+
+            updatedAt:
+                new Date()
+                .toISOString()
+
+        });
+
+
+        document.getElementById(
+            "logoMessage"
+        ).textContent =
+            "Logo uploaded successfully.";
+
+
+        document.getElementById(
+            "logoMessage"
+        ).className =
+            "message success";
+
+
+        loadLogo();
+
+
+    }catch(error){
+
+        document.getElementById(
+            "logoMessage"
+        ).textContent =
+            error.message;
+
+
+        document.getElementById(
+            "logoMessage"
+        ).className =
+            "message error";
+
+    }
+
+}
+
+
+async function removeLogo(){
+
+    if(!confirm(
+        "Remove school logo?"
+    )){
+
+        return;
+
+    }
+
+
+    try{
+
+
+        const ref =
+            storage.ref(
+                "schoolLogo/logo"
+            );
+
+
+        try{
+
+            await ref.delete();
+
+        }catch(error){
+
+            console.log(
+                "Storage logo not found."
+            );
+
+        }
+
+
+        await db.ref(
+            "settings/logo"
+        ).remove();
+
+
+        document.getElementById(
+            "logoPreview"
+        ).innerHTML =
+            "No Logo";
+
+
+        document.getElementById(
+            "loginLogo"
+        ).innerHTML =
+            "GS";
+
+
+        document.getElementById(
+            "sideLogo"
+        ).innerHTML =
+            "GS";
+
+
+        document.getElementById(
+            "reportLogo"
+        ).innerHTML =
+            "";
+
+
+        alert(
+            "Logo removed."
+        );
+
+
+    }catch(error){
+
+        alert(
+            error.message
+        );
+
+    }
+
+}
+
+
+async function loadLogo(){
+
+    try{
+
+
+        const snap =
+            await db.ref(
+                "settings/logo"
+            ).once("value");
+
+
+        if(
+            snap.exists() &&
+            snap.val().url
+        ){
+
+            const url =
+                snap.val().url;
+
+
+            document.getElementById(
+                "loginLogo"
+            ).innerHTML = `
+
+                <img src="${url}">
+
+            `;
+
+
+            document.getElementById(
+                "sideLogo"
+            ).innerHTML = `
+
+                <img src="${url}">
+
+            `;
+
+
+            document.getElementById(
+                "logoPreview"
+            ).innerHTML = `
+
+                <img
+                    src="${url}"
+                    style="
+                    width:100%;
+                    height:100%;
+                    object-fit:contain;
+                    ">
+
+            `;
+
+
+            document.getElementById(
+                "reportLogo"
+            ).innerHTML = `
+
+                <img src="${url}">
+
+            `;
+
+        }
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+
+/* =====================================================
+   REPORT COUNT
+===================================================== */
+
+async function loadCount(){
+
+    try{
+
+        const snap =
+            await db.ref(
+                "studentReports"
+            ).once("value");
+
+
+        let count = 0;
+
+
+        snap.forEach(() => {
+
+            count++;
+
+        });
+
+
+        document.getElementById(
+            "totalReports"
+        ).textContent =
+            count;
+
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function showMessage(
+    text,
+    success
+){
+
+    const box =
+        document.getElementById(
+            "saveMessage"
+        );
+
+
+    box.textContent =
+        text;
+
+
+    box.className =
+        success
+        ? "message success"
+        : "message error";
+
+
+    setTimeout(() => {
+
+        box.className =
+            "message";
+
+    },5000);
+
+}
+
+
+/* =====================================================
+   SECURITY / HTML ESCAPE
+===================================================== */
+
+function escapeHTML(value){
+
+    return String(value ?? "")
+
+        .replace(/&/g,"&amp;")
+
+        .replace(/</g,"&lt;")
+
+        .replace(/>/g,"&gt;")
+
+        .replace(/"/g,"&quot;")
+
+        .replace(/'/g,"&#039;");
+
+}
+
+
+function escapeJS(value){
+
+    return String(value ?? "")
+
+        .replace(/\\/g,"\\\\")
+
+        .replace(/'/g,"\\'")
+
+        .replace(/\n/g,"\\n")
+
+        .replace(/\r/g,"\\r");
+
+}
+
+
+/* =====================================================
+   INITIAL SUBJECT ROWS
+===================================================== */
+
+for(let i=0;i<5;i++){
+
+    addSubject();
+
+}
+
+</script>
+
+</body>
+</html>
